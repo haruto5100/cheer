@@ -1,0 +1,152 @@
+:root {
+    --line-green: #37B855; /* LINEの緑色 */
+    --line-gray: #EAEAEA; /* メッセージの背景色 */
+    --user-bubble: #8DE055; /* ユーザーの吹き出し色 */
+    --ai-bubble: #FFFFFF; /* AIの吹き出し色 */
+    --text-color: #333;
+    --border-color: #DDD;
+}
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0; /* 全体の背景 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-color);
+}
+
+.chat-container {
+    background-color: #fff;
+    width: 100%;
+    max-width: 420px; /* スマートフォンサイズを意識 */
+    height: 90vh; /* 画面の高さに合わせる */
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    background-color: var(--line-green);
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0; /* ヘッダーが縮まないように */
+}
+
+.chat-header h1 {
+    margin: 0 0 5px 0;
+    font-size: 1.5rem;
+}
+
+.chat-header p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.chat-messages {
+    flex-grow: 1; /* メッセージ領域が拡大するように */
+    padding: 15px;
+    overflow-y: auto; /* メッセージが多い時にスクロール */
+    background-color: var(--line-gray); /* チャット背景 */
+    display: flex;
+    flex-direction: column; /* メッセージを下から上に積み上げる */
+    gap: 10px; /* メッセージ間のスペース */
+}
+
+/* スクロールバーのスタイル（任意） */
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 10px 15px;
+    border-radius: 18px; /* LINE風の丸い吹き出し */
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word; /* 長い単語でも折り返す */
+}
+
+.message p {
+    margin: 0;
+}
+
+.message.sent {
+    background-color: var(--user-bubble);
+    color: #fff;
+    align-self: flex-end; /* 右寄せ */
+    border-bottom-right-radius: 4px; /* 吹き出しの角 */
+}
+
+.message.received {
+    background-color: var(--ai-bubble);
+    color: var(--text-color);
+    align-self: flex-start; /* 左寄せ */
+    border-bottom-left-radius: 4px; /* 吹き出しの角 */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.chat-input-area {
+    display: flex;
+    align-items: flex-end; /* テキストエリアの高さに合わせてボタンを調整 */
+    padding: 10px;
+    border-top: 1px solid var(--border-color);
+    background-color: #fff;
+    flex-shrink: 0; /* 入力エリアが縮まないように */
+}
+
+#user-input {
+    flex-grow: 1;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 1rem;
+    max-height: 100px; /* テキストエリアの最大高さ */
+    overflow-y: auto; /* 入力が増えたらスクロール */
+    resize: none; /* リサイズ禁止 */
+    margin-right: 10px;
+}
+
+#user-input:focus {
+    outline: none;
+    border-color: var(--line-green);
+    box-shadow: 0 0 0 2px rgba(55, 184, 85, 0.2);
+}
+
+#send-button {
+    background-color: var(--line-green);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0; /* ボタンが縮まないように */
+}
+
+#send-button:hover {
+    background-color: #2F9C49;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 480px) {
+    .chat-container {
+        border-radius: 0; /* スマホで全画面表示 */
+        height: 100vh;
+    }
+}
